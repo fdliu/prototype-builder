@@ -12,7 +12,7 @@
         <el-input v-if="field.type === 'input' || !field.type" />
         <el-select
           v-else-if="field.type === 'select'"
-          placeholder="请选择"
+          :placeholder="t('item.pleaseSelect')"
           style="width: 100%"
         >
           <el-option
@@ -46,6 +46,7 @@
 
 <script setup lang="ts">
 import { computed } from "vue";
+import { t } from "../../i18n";
 
 const props = defineProps<{ props: Record<string, any> }>();
 
@@ -66,7 +67,7 @@ const parsedFields = computed<FormField[]>(() => {
       const parsed = JSON.parse(config);
       if (Array.isArray(parsed)) {
         return parsed.map((item: any) => ({
-          label: item.label || "字段",
+          label: item.label || t("item.field"),
           type: item.type || "input",
           options: Array.isArray(item.options) ? item.options : [],
         }));

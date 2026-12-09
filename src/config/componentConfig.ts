@@ -54,8 +54,8 @@ const defaultInputCommonStyle: Record<string, string> = {
   marginLeft: "0",
 };
 
-// 栅格列内排列方式：一行水平（默认）/ 自动换行 / 垂直堆叠
-export const gridLayoutDirOptions = ["一行水平", "自动换行", "垂直堆叠"];
+// 栅格列内排列方式：row（默认）/ wrap / column（存储值英文，显示走 i18n）
+export const gridLayoutDirOptions = ["row", "wrap", "column"];
 
 // 统一计算栅格列内 flex 布局：保证「水平对齐」始终控制水平方向、「垂直对齐」始终控制垂直方向
 export function getGridColFlexStyle(
@@ -114,7 +114,7 @@ export const componentList: ComponentConfig[] = [
     type: "layout",
     name: "布局容器",
     defaultProps: {
-      header: "顶部区域",
+      header: "Header",
       showSidebar: "true",
       sidebarWidth: "200px",
       // 新增：顶部区域样式
@@ -163,7 +163,7 @@ export const componentList: ComponentConfig[] = [
       columns: 2,
       gutter: 10,
       colSpans: [12, 12],
-      layoutDir: "一行水平", // 列内排列方式：一行水平（默认）| 自动换行 | 垂直堆叠
+      layoutDir: "row", // 列内排列方式：row（默认）| wrap | column
       colAlign: "top", // 垂直对齐：top | middle | bottom
       colJustify: "left", // 水平对齐：left | center | right
     },
@@ -197,7 +197,7 @@ export const componentList: ComponentConfig[] = [
     type: "text",
     name: "文本",
     defaultProps: {
-      content: "这是一段文本",
+      content: "This is a text",
       fontSize: 14,
       color: "#333333",
       textAlign: "left",
@@ -227,7 +227,7 @@ export const componentList: ComponentConfig[] = [
     type: "link",
     name: "文字链接",
     defaultProps: {
-      content: "文字链接",
+      content: "Link",
       href: "https://",
       color: "主要",
       fontSize: 14,
@@ -264,7 +264,7 @@ export const componentList: ComponentConfig[] = [
     type: "button",
     name: "按钮",
     defaultProps: {
-      text: "按钮",
+      text: "Button",
       type: "primary",
       link: "",
       target: "_self",
@@ -312,8 +312,8 @@ export const componentList: ComponentConfig[] = [
     type: "input",
     name: "输入框",
     defaultProps: {
-      placeholder: "请输入",
-      label: "输入框",
+      placeholder: "Please enter",
+      label: "Input",
       labelPosition: "left",
       labelWidth: "",
       labelPrefixIcon: "", // 新增：标签前图标
@@ -339,9 +339,9 @@ export const componentList: ComponentConfig[] = [
     type: "select",
     name: "下拉框",
     defaultProps: {
-      label: "下拉框",
-      placeholder: "请选择",
-      options: ["选项1", "选项2", "选项3"],
+      label: "Select",
+      placeholder: "Please select",
+      options: ["Option 1", "Option 2", "Option 3"],
       labelPosition: "left",
       labelWidth: "", // 新增
     },
@@ -364,9 +364,9 @@ export const componentList: ComponentConfig[] = [
     type: "radio",
     name: "单选框",
     defaultProps: {
-      label: "单选框",
-      options: "选项1,选项2,选项3",
-      value: "选项1",
+      label: "Radio",
+      options: "Option 1,Option 2,Option 3",
+      value: "Option 1",
       direction: "horizontal",
     },
     defaultStyle: { ...defaultCommonStyle },
@@ -387,9 +387,9 @@ export const componentList: ComponentConfig[] = [
     type: "checkbox",
     name: "多选框",
     defaultProps: {
-      label: "多选框",
-      options: "选项1,选项2,选项3",
-      value: "选项1,选项2",
+      label: "Checkbox",
+      options: "Option 1,Option 2,Option 3",
+      value: "Option 1,Option 2",
       direction: "horizontal",
     },
     defaultStyle: { ...defaultCommonStyle },
@@ -410,10 +410,10 @@ export const componentList: ComponentConfig[] = [
     type: "table",
     name: "表格",
     defaultProps: {
-      columns: ["姓名", "年龄"],
+      columns: ["Name", "Age"],
       data: [
-        ["张三", 28],
-        ["李四", 32],
+        ["Alice", 28],
+        ["Bob", 32],
       ],
       // 列定义可支持对象数组：[{ "label": "列名", "link": "https://..." }]
       // 数据单元格支持对象：{ "text": "显示文字", "link": "https://..." }
@@ -444,7 +444,7 @@ export const componentList: ComponentConfig[] = [
     type: "form",
     name: "表单",
     defaultProps: {
-      fields: ["姓名", "邮箱"],
+      fields: ["Name", "Email"],
       fieldsConfig: "",
       labelPosition: "left",
     },
@@ -456,7 +456,7 @@ export const componentList: ComponentConfig[] = [
     type: "card",
     name: "卡片",
     premium: true,
-    defaultProps: { title: "卡片标题", content: "卡片内容" },
+    defaultProps: { title: "Card title", content: "Card content" },
     defaultStyle: { ...defaultCommonStyle, width: "300px", height: "150px" },
     propsConfig: [
       { key: "title", label: "标题", type: "input" },
@@ -469,8 +469,8 @@ export const componentList: ComponentConfig[] = [
     name: "弹窗",
     premium: true,
     defaultProps: {
-      title: "弹窗标题",
-      triggerText: "打开弹窗",
+      title: "Dialog title",
+      triggerText: "Open dialog",
     },
     defaultStyle: { ...defaultCommonStyle },
     propsConfig: [

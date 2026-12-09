@@ -1,4 +1,5 @@
 import { defineStore } from "pinia";
+import { t } from "../i18n";
 import type { ComponentInstance } from "../types";
 
 function generateId(): string {
@@ -400,7 +401,7 @@ export const useEditorStore = defineStore("editor", {
     saveSnapshot(name: string) {
       this.snapshots.unshift({
         id: generateId(),
-        name: name || `快照 ${this.snapshots.length + 1}`,
+        name: name || t("snapshot.defaultName", { n: this.snapshots.length + 1 }),
         time: Date.now(),
         components: JSON.parse(JSON.stringify(this.components)),
       });

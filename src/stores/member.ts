@@ -1,4 +1,5 @@
 import { defineStore } from "pinia";
+import { t } from "../i18n";
 
 const LICENSE_KEY = "pb_license";
 const SECRET = "PROTO-BUILDER-2026";
@@ -63,10 +64,11 @@ export const useMemberStore = defineStore("member", {
   getters: {
     expiryText: (state) => {
       if (!state.isMember) return "";
-      if (!state.expiresAt) return "永久有效";
+      if (!state.expiresAt) return t("common.permanent");
       const d = new Date(state.expiresAt);
       const pad = (n: number) => String(n).padStart(2, "0");
-      return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} 到期`;
+      const date = `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+      return t("common.expiresOn", { date });
     },
   },
   actions: {

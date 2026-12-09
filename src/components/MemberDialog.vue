@@ -1,6 +1,6 @@
 <template>
   <el-dialog
-    title="版本与付费"
+    :title="t('member.title')"
     v-model="dialogVisible"
     width="940px"
     class="member-dialog"
@@ -12,7 +12,7 @@
         class="plan-card"
         :class="{ hot: plan.hot }"
       >
-        <span v-if="plan.hot" class="hot-badge">推荐</span>
+        <span v-if="plan.hot" class="hot-badge">{{ t("member.recommended") }}</span>
         <h3 class="plan-name">{{ plan.name }}</h3>
         <div class="plan-price">
           <template v-if="plan.durations">
@@ -47,20 +47,20 @@
     <div class="activate-panel">
       <template v-if="memberStore.isMember">
         <div class="activated">
-          <span>✅ 已开通专业会员（{{ memberStore.expiryText }}）</span>
-          <el-button size="small" @click="logout">退出登录</el-button>
+          <span>{{ t("member.activated", { expiry: memberStore.expiryText }) }}</span>
+          <el-button size="small" @click="logout">{{ t("member.logout") }}</el-button>
         </div>
       </template>
       <template v-else>
         <div class="activate-row">
           <el-input
             v-model="licenseInput"
-            placeholder="输入激活码，如 PB-XXXXXXXX-XXXXXX"
+            :placeholder="t('member.activatePlaceholder')"
             @keyup.enter="activate"
           />
-          <el-button type="primary" @click="activate">激活会员</el-button>
+          <el-button type="primary" @click="activate">{{ t("member.activate") }}</el-button>
         </div>
-        <p class="activate-hint">购买后获取激活码，输入即可解锁会员功能。</p>
+        <p class="activate-hint">{{ t("member.activateHint") }}</p>
       </template>
     </div>
   </el-dialog>
@@ -70,6 +70,7 @@
 import { computed, ref } from 'vue';
 import { ElMessage } from 'element-plus';
 import { useMemberStore } from '../stores/member';
+import { t } from '../i18n';
 
 interface DurationOption {
   key: string;
@@ -100,50 +101,41 @@ const memberStore = useMemberStore();
 const licenseInput = ref('');
 const selectedDuration = ref('year');
 
-const plans: Plan[] = [
+const plans = computed<Plan[]>(() => [
   {
-    name: '免费版',
-    price: '¥0',
-    unit: '',
-    features: ['基础组件库', '本地保存、JSON导入导出', '导出带水印HTML'],
-    button: '免费体验',
+    name: t('member.free.name'),
+    price: t('member.free.price'),
+    unit: t('member.free.unit'),
+    features: t('member.free.features'),
+    button: t('member.free.button'),
     hot: false,
   },
   {
-    name: '专业会员',
-    price: '¥69',
-    unit: '/月起',
-    durations: [
-      { key: 'month', label: '月卡', price: '¥69', unit: '/月' },
-      { key: 'quarter', label: '季卡', price: '¥169', unit: '/季' },
-      { key: 'year', label: '年卡', price: '¥599', unit: '/年' },
-    ],
-    features: [
-      '无水印干净源码导出',
-      '全部后台组件解锁',
-      '项目快照、版本回滚',
-      '密码分享原型链接',
-    ],
-    button: '立即升级',
+    name: t('member.pro.name'),
+    price: t('member.pro.price'),
+    unit: t('member.pro.unit'),
+    durations: t('member.pro.durations'),
+    features: t('member.pro.features'),
+    button: t('member.pro.button'),
     hot: true,
   },
   {
-    name: '团队授权',
-    price: '¥1999',
-    unit: '/年',
-    features: ['含专业会员全部能力', '团队空间、成员权限', '批量导出与模板'],
-    button: '联系开通',
+    name: t('member.team.name'),
+    price: t('member.team.price'),
+    unit: t('member.team.unit'),
+    features: t('member.team.features'),
+    button: t('member.team.button'),
     hot: false,
   },
   {
-    name: '私有化部署',
-    price: '报价',
-    unit: '/次',
-    features: ['独立部署包、内网离线', '可嵌入自有系统', '定制行业组件包'],
-    button: '咨询报价',
+    name: t('member.private.name'),
+    price: t('member.private.price'),
+    unit: t('member.private.unit'),
+    features: t('member.private.features'),
+    button: t('member.private.button'),
     hot: false,
   },
-];
+]);
 
 function close() {
   emit('update:modelValue', false);
@@ -164,7 +156,7 @@ function onPlanClick(plan: Plan) {
     const p = currentPrice(plan);
     const label =
       plan.durations?.find((d) => d.key === selectedDuration.value)?.label || '';
-    ElMessage.info(`${label} ${p.price}，付款后获取激活码，在下方输入开通`);
+    ElMessage.info(t('member.payPrompt', { label, price: p.price }));
   } else {
     close();
   }
@@ -173,23 +165,23 @@ function onPlanClick(plan: Plan) {
 function activate() {
   const key = licenseInput.value.trim();
   if (!key) {
-    ElMessage.warning('请输入激活码');
+    ElMessage.warning(t('errors.enterLicense'));
     return;
   }
   const result = memberStore.activate(key);
   if (result === 'ok') {
-    ElMessage.success('会员激活成功');
+    ElMessage.success(t('errors.activated'));
     licenseInput.value = '';
   } else if (result === 'expired') {
-    ElMessage.error('激活码已过期，请重新购买');
+    ElMessage.error(t('errors.expired'));
   } else {
-    ElMessage.error('激活码无效，请检查后重试');
+    ElMessage.error(t('errors.invalid'));
   }
 }
 
 function logout() {
   memberStore.logout();
-  ElMessage.success('已退出会员');
+  ElMessage.success(t('errors.loggedOut'));
 }
 </script>
 

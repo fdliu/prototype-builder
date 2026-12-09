@@ -1,14 +1,14 @@
 <template>
-  <el-dialog title="导出" v-model="dialogVisible" width="460px">
+  <el-dialog :title="t('export.title')" v-model="dialogVisible" width="460px">
     <div class="export-buttons">
-      <el-button type="primary" @click="handleExportJSON">导出 JSON</el-button>
+      <el-button type="primary" @click="handleExportJSON">{{ t("export.json") }}</el-button>
       <el-button type="success" @click="handleExportHTML">
-        {{ memberStore.isMember ? '导出 HTML（无水印）' : '导出 HTML（带水印）' }}
+        {{ memberStore.isMember ? t("export.htmlNoWm") : t("export.htmlWm") }}
       </el-button>
-      <el-button type="warning" @click="handleExportPassword">密码分享导出</el-button>
+      <el-button type="warning" @click="handleExportPassword">{{ t("export.password") }}</el-button>
     </div>
     <p v-if="!memberStore.isMember" class="export-tip">
-      🔒 升级会员可导出无水印 HTML、使用密码分享。
+      {{ t("export.upgradeTip") }}
     </p>
   </el-dialog>
 </template>
@@ -19,6 +19,7 @@ import { ElMessageBox } from 'element-plus';
 import { useEditorStore } from '../stores/editor';
 import { useMemberStore } from '../stores/member';
 import { exportJSON, exportHTML, exportPasswordHTML } from '../utils/export';
+import { t } from '../i18n';
 
 const props = defineProps<{ modelValue: boolean }>();
 const emit = defineEmits<{
@@ -40,7 +41,7 @@ function handleExportJSON() {
 
 function handleExportHTML() {
   exportHTML(store.components, {
-    watermark: memberStore.isMember ? undefined : '原型工厂',
+    watermark: memberStore.isMember ? undefined : 'Assetrackly',
   });
 }
 
@@ -49,10 +50,10 @@ function handleExportPassword() {
     emit('open-member');
     return;
   }
-  ElMessageBox.prompt('请输入访问密码（用于加密分享）', '密码分享', {
+  ElMessageBox.prompt(t('export.passwordPrompt'), t('export.passwordTitle'), {
     inputType: 'password',
-    confirmButtonText: '导出',
-    cancelButtonText: '取消',
+    confirmButtonText: t('export.confirm'),
+    cancelButtonText: t('export.cancel'),
   })
     .then(({ value }) => {
       if (value) exportPasswordHTML(store.components, value);

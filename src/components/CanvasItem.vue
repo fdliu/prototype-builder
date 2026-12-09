@@ -31,13 +31,13 @@
           @click.stop="openIconPicker"
           style="font-size: 8px"
         >
-          换图标
+          {{ t("item.changeIcon") }}
         </button>
         <button @click.stop="store.copyComponent(liveComponent.id)">
-          复制
+          {{ t("item.copy") }}
         </button>
         <button @click.stop="store.removeComponent(liveComponent.id)">
-          删除
+          {{ t("item.delete") }}
         </button>
       </div>
 
@@ -57,7 +57,7 @@
             <CanvasItem :component="child" :depth="depth + 1" />
           </template>
           <div v-if="!getSlotComponents('header').length" class="drop-hint">
-            拖入组件到 Header
+            {{ t("item.dropToHeader") }}
           </div>
         </div>
         <div class="layout-main">
@@ -76,7 +76,7 @@
               <CanvasItem :component="child" :depth="depth + 1" />
             </template>
             <div v-if="!getSlotComponents('sidebar').length" class="drop-hint">
-              拖入组件
+              {{ t("item.dropHere") }}
             </div>
           </div>
           <div
@@ -92,7 +92,7 @@
               <CanvasItem :component="child" :depth="depth + 1" />
             </template>
             <div v-if="!getSlotComponents('content').length" class="drop-hint">
-              拖入组件到 Content
+              {{ t("item.dropToContent") }}
             </div>
           </div>
         </div>
@@ -109,7 +109,7 @@
             <CanvasItem :component="child" :depth="depth + 1" />
           </template>
           <div v-if="!getSlotComponents('footer').length" class="drop-hint">
-            拖入组件到 Footer
+            {{ t("item.dropToFooter") }}
           </div>
         </div>
       </div>
@@ -120,7 +120,7 @@
           <el-col v-for="(span, index) in colSpans" :key="index" :span="span">
             <div
               class="grid-col-area"
-              :title="`列 ${index + 1}（span: ${span}）`"
+              :title="t('item.colTitle', { n: index + 1, span })"
               :style="getGridColStyle()"
               @dragover.prevent.stop
               @drop.prevent.stop="handleDropToCol(index, $event)"
@@ -133,7 +133,7 @@
               </template>
 
               <div v-if="!getColComponents(index).length" class="drop-hint">
-                拖入组件
+                {{ t("item.dropHere") }}
               </div>
 
               <!-- 列宽拖拽条：仅选中栅格、非末列时显示，拖动调整相邻两列跨度 -->
@@ -143,7 +143,7 @@
                   index < colSpans.length - 1
                 "
                 class="col-resizer"
-                title="拖动调整列宽"
+                :title="t('item.colResize')"
                 @mousedown.stop.prevent="startColResize($event, index)"
                 @dragstart.prevent.stop
               ></div>
@@ -159,7 +159,7 @@
           @dragover.prevent.stop
           @drop.prevent.stop="handleDropToSlot('content', $event)"
         >
-          <div class="slot-label">弹窗内容</div>
+          <div class="slot-label">{{ t("item.dialogContent") }}</div>
           <template
             v-for="child in getSlotComponents('content')"
             :key="child.id"
@@ -167,7 +167,7 @@
             <CanvasItem :component="child" :depth="depth + 1" />
           </template>
           <div v-if="!getSlotComponents('content').length" class="drop-hint">
-            拖入组件到弹窗内容
+            {{ t("item.dropToDialog") }}
           </div>
         </div>
       </div>
@@ -200,6 +200,7 @@ import { computed, ref, onBeforeUnmount, provide } from "vue";
 import { useEditorStore } from "../stores/editor";
 import { getRenderer } from "./renderer";
 import { componentList, getGridColFlexStyle } from "../config/componentConfig";
+import { t } from "../i18n";
 import type { ComponentInstance } from "../types";
 
 // 在 setup 中提供编辑态标识
@@ -244,16 +245,16 @@ const resizeDirections = computed<string[]>(() => {
 });
 
 function resizeHandleTitle(dir: string): string {
-  if (!isGrid.value) return "拖动改变大小";
+  if (!isGrid.value) return t("item.dragResize");
   const map: Record<string, string> = {
-    n: "拖动改变高度",
-    s: "拖动改变高度",
-    e: "拖动改变宽度",
-    w: "拖动改变宽度",
-    ne: "拖动改变宽高",
-    nw: "拖动改变宽高",
-    se: "拖动改变宽高",
-    sw: "拖动改变宽高",
+    n: t("item.dragHeight"),
+    s: t("item.dragHeight"),
+    e: t("item.dragWidth"),
+    w: t("item.dragWidth"),
+    ne: t("item.dragBoth"),
+    nw: t("item.dragBoth"),
+    se: t("item.dragBoth"),
+    sw: t("item.dragBoth"),
   };
   return map[dir] || "";
 }

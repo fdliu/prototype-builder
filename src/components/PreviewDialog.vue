@@ -1,6 +1,6 @@
 <template>
   <el-dialog
-    :title="isFullscreen ? '预览（全屏）' : '预览'"
+    :title="isFullscreen ? t('preview.titleFull') : t('preview.title')"
     v-model="dialogVisible"
     :width="isFullscreen ? '100%' : '80%'"
     :top="isFullscreen ? '0' : '5vh'"
@@ -11,10 +11,10 @@
   >
     <template #header>
       <div class="preview-header">
-        <span class="preview-title">预览</span>
+        <span class="preview-title">{{ t("preview.title") }}</span>
         <div class="preview-actions">
           <el-button size="small" @click="toggleFullscreen">
-            {{ isFullscreen ? "还原" : "全屏" }}
+            {{ isFullscreen ? t("preview.restore") : t("preview.fullscreen") }}
           </el-button>
         </div>
       </div>
@@ -26,6 +26,7 @@
 
 <script setup lang="ts">
 import { computed, ref } from "vue";
+import { t } from "../i18n";
 
 const props = defineProps<{ modelValue: boolean; htmlContent: string }>();
 const emit = defineEmits<{ (e: "update:modelValue", value: boolean): void }>();

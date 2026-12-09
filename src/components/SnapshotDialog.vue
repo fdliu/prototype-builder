@@ -1,25 +1,25 @@
 <template>
-  <el-dialog title="项目快照" v-model="dialogVisible" width="500px">
+  <el-dialog :title="t('snapshot.title')" v-model="dialogVisible" width="500px">
     <div class="snapshot-new">
       <el-input
         v-model="snapName"
-        placeholder="快照名称（可选）"
+        :placeholder="t('snapshot.namePlaceholder')"
         @keyup.enter="saveSnapshot"
       />
-      <el-button type="primary" @click="saveSnapshot">保存当前</el-button>
+      <el-button type="primary" @click="saveSnapshot">{{ t("snapshot.save") }}</el-button>
     </div>
 
     <div class="snapshot-list">
       <div v-if="store.snapshots.length === 0" class="empty">
-        暂无快照，点击上方「保存当前」创建第一个版本。
+        {{ t("snapshot.empty") }}
       </div>
       <div v-for="s in store.snapshots" :key="s.id" class="snapshot-item">
         <div class="snapshot-meta">
           <div class="snapshot-name">{{ s.name }}</div>
           <div class="snapshot-time">{{ formatTime(s.time) }}</div>
         </div>
-        <el-button size="small" @click="restore(s.id)">恢复</el-button>
-        <el-button size="small" type="danger" @click="remove(s.id)">删除</el-button>
+        <el-button size="small" @click="restore(s.id)">{{ t("snapshot.restore") }}</el-button>
+        <el-button size="small" type="danger" @click="remove(s.id)">{{ t("snapshot.delete") }}</el-button>
       </div>
     </div>
   </el-dialog>
@@ -28,6 +28,7 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue';
 import { useEditorStore } from '../stores/editor';
+import { t } from '../i18n';
 
 const props = defineProps<{ modelValue: boolean }>();
 const emit = defineEmits<{ (e: 'update:modelValue', value: boolean): void }>();

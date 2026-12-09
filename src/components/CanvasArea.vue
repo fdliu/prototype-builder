@@ -9,7 +9,7 @@
     @mouseup="onMouseUp"
   >
     <div v-if="store.components.length === 0" class="empty-tip">
-      从左侧拖拽组件到这里
+      {{ t("canvas.empty") }}
     </div>
 
     <div
@@ -31,6 +31,7 @@ import { ref, computed } from "vue";
 import { useEditorStore } from "../stores/editor";
 import CanvasItem from "./CanvasItem.vue";
 import { componentList } from "../config/componentConfig";
+import { t } from "../i18n";
 
 const store = useEditorStore();
 const canvasRef = ref<HTMLElement | null>(null);

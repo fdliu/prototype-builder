@@ -1,13 +1,13 @@
 <template>
     <el-dialog
-      title="选择图标"
+      :title="t('iconPicker.title')"
       v-model="dialogVisible"
       width="600px"
       :append-to-body="true"
     >
       <el-input
         v-model="searchText"
-        placeholder="搜索图标名称"
+        :placeholder="t('iconPicker.search')"
         clearable
         style="margin-bottom: 12px;"
       />
@@ -31,6 +31,7 @@
   <script setup lang="ts">
   import { ref, computed } from 'vue';
   import * as Icons from '@element-plus/icons-vue';
+  import { t } from '../i18n';
   
   const props = defineProps<{ modelValue: boolean }>();
   const emit = defineEmits<{ (e: 'update:modelValue', value: boolean): void; (e: 'select', iconName: string): void }>();

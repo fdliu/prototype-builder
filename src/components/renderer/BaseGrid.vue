@@ -2,7 +2,7 @@
   <el-row :gutter="gutter">
     <el-col v-for="(span, index) in colSpans" :key="index" :span="span">
       <div class="grid-col-placeholder" :style="getGridColStyle()">
-        列 {{ index + 1 }}
+        {{ t("item.colName", { n: index + 1 }) }}
       </div>
     </el-col>
   </el-row>
@@ -11,6 +11,7 @@
 <script setup lang="ts">
 import { computed } from "vue";
 import { getGridColFlexStyle } from "../../config/componentConfig";
+import { t } from "../../i18n";
 
 const props = defineProps<{
   props: Record<string, any>;

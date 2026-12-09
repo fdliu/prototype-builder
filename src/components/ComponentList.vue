@@ -2,14 +2,14 @@
   <div class="component-list">
     <div class="section-header" @click="showComponents = !showComponents">
       <span class="header-icon">🧩</span>
-      <span class="header-title">组件库</span>
+      <span class="header-title">{{ t("componentList.components") }}</span>
       <span class="chevron" :class="{ open: showComponents }">▾</span>
     </div>
     <div v-show="showComponents" class="section-body">
       <el-tooltip
         v-for="comp in componentList"
         :key="comp.type"
-        :content="isLocked(comp) ? '会员功能：点击开通' : '拖动到中间内容区'"
+        :content="isLocked(comp) ? t('componentList.memberFeature') : t('componentList.dragToCanvas')"
         placement="right"
         effect="dark"
       >
@@ -21,9 +21,9 @@
           @click="onItemClick(comp)"
         >
           <span class="item-icon">{{ componentIcons[comp.type] || '▪' }}</span>
-          <span class="item-label">{{ comp.name }}</span>
+          <span class="item-label">{{ t('components.' + comp.type) }}</span>
           <span v-if="isLocked(comp)" class="lock-icon">🔒</span>
-          <span v-if="isLocked(comp)" class="premium-tag">会员</span>
+          <span v-if="isLocked(comp)" class="premium-tag">{{ t('componentList.premium') }}</span>
           <span class="item-arrow">›</span>
         </div>
       </el-tooltip>
@@ -31,7 +31,7 @@
 
     <div class="section-header" @click="showTemplates = !showTemplates">
       <span class="header-icon">📦</span>
-      <span class="header-title">行业模版</span>
+      <span class="header-title">{{ t("componentList.templates") }}</span>
       <span class="chevron" :class="{ open: showTemplates }">▾</span>
     </div>
     <div v-show="showTemplates" class="section-body">
@@ -42,7 +42,7 @@
         @click="loadTemplate(tpl)"
       >
         <span class="item-icon">{{ templateIcons[tpl.key] || '▪' }}</span>
-        <span class="item-label">{{ tpl.name }}</span>
+        <span class="item-label">{{ t('templates.' + tpl.key) }}</span>
         <span class="item-arrow">›</span>
       </div>
     </div>
@@ -56,6 +56,7 @@ import { industryTemplates } from '../config/templates';
 import type { TemplateDef } from '../config/templates';
 import { useEditorStore } from '../stores/editor';
 import { useMemberStore } from '../stores/member';
+import { t } from '../i18n';
 import type { ComponentConfig } from '../types';
 
 const store = useEditorStore();

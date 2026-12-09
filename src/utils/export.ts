@@ -1,5 +1,6 @@
 import type { ComponentInstance } from "../types";
 import { linkColorMap, getGridColFlexStyle } from "../config/componentConfig";
+import { t } from "../i18n";
 import * as Icons from "@element-plus/icons-vue";
 import { h, render } from "vue";
 
@@ -119,11 +120,11 @@ function componentToHTML(comp: ComponentInstance): string {
         <div class="layout-body">
           ${sidebarHTML}
           <div class="layout-content">${
-            renderSlot(comp.slots?.content) || "内容区域"
+            renderSlot(comp.slots?.content) || t("item.content")
           }</div>
         </div>
         <div class="layout-footer">${
-          renderSlot(comp.slots?.footer) || "底部区域"
+          renderSlot(comp.slots?.footer) || t("item.footer")
         }</div>
       </div>`;
     }
@@ -148,7 +149,7 @@ function componentToHTML(comp: ComponentInstance): string {
           gutter / 2
         }px; padding-right:${gutter / 2}px;">
           <div style="${colFlexCss};">
-            ${colContent || `列 ${index + 1}`}
+            ${colContent || t("item.colName", { n: index + 1 })}
           </div>
         </div>`;
       });
@@ -159,7 +160,7 @@ function componentToHTML(comp: ComponentInstance): string {
     // ---------- 弹窗容器（重点） ----------
     case "dialog": {
       const dialogId = "dlg-" + safeId(p.id || comp.id);
-      const contentHTML = renderSlot(comp.slots?.content) || "<p>弹窗内容</p>";
+      const contentHTML = renderSlot(comp.slots?.content) || `<p>${t("item.dialogContent")}</p>`;
       const triggerHTML =
         p.trigger === "hidden"
           ? ""
@@ -278,7 +279,7 @@ function componentToHTML(comp: ComponentInstance): string {
             p.label
           }</label>
           <select style="width:100%; padding:8px; border:1px solid #dcdfe6; border-radius:4px;">
-            <option value="">${p.placeholder || "请选择"}</option>
+            <option value="">${p.placeholder || t("item.pleaseSelect")}</option>
             ${optionsHTML}
           </select>
         </div>`;
@@ -288,7 +289,7 @@ function componentToHTML(comp: ComponentInstance): string {
           p.label
         }</label>
         <select style="flex:1; padding:8px; border:1px solid #dcdfe6; border-radius:4px;">
-          <option value="">${p.placeholder || "请选择"}</option>
+          <option value="">${p.placeholder || t("item.pleaseSelect")}</option>
           ${optionsHTML}
         </select>
       </div>`;
@@ -475,7 +476,7 @@ function componentToHTML(comp: ComponentInstance): string {
           const parsed = JSON.parse(config);
           if (Array.isArray(parsed)) {
             fieldsArray = parsed.map((item: any) => ({
-              label: item.label || "字段",
+              label: item.label || t("item.field"),
               type: item.type || "input",
               options: Array.isArray(item.options) ? item.options : [],
             }));
@@ -502,7 +503,7 @@ function componentToHTML(comp: ComponentInstance): string {
           formHTML += `<label style="width:80px; text-align:right; margin-right:8px; flex-shrink:0;">${field.label}</label>`;
         }
         if (field.type === "select") {
-          formHTML += `<select style="flex:1; padding:6px;"><option>请选择</option>`;
+          formHTML += `<select style="flex:1; padding:6px;"><option>${t("item.pleaseSelect")}</option>`;
           (field.options || []).forEach((opt) => {
             formHTML += `<option>${opt}</option>`;
           });
@@ -540,7 +541,7 @@ function componentToHTML(comp: ComponentInstance): string {
             <span style="width:1em; height:1em; display:inline-flex;">${svg}</span>
           </div>`;
       }
-      return `<div style="${styleStr}">[图标: ${p.iconName}]</div>`;
+      return `<div style="${styleStr}">[${t("item.icon")}: ${p.iconName}]</div>`;
     }
 
     case "text": {
@@ -600,7 +601,13 @@ export function generateHTML(
   if (password) {
     const pwdHash = hashCode(password);
     passwordCss = `.pb-lock { position: fixed; inset: 0; background: #fff; z-index: 100000; display: flex; align-items: center; justify-content: center; font-family: sans-serif; } .pb-lock-box { text-align: center; } .pb-lock-box h2 { margin: 0 0 8px; } .pb-lock-box .tip { color: #666; margin: 0 0 16px; } .pb-lock-box input { padding: 8px 12px; border: 1px solid #ccc; border-radius: 4px; margin-right: 8px; } .pb-lock-box button { padding: 8px 16px; border: none; border-radius: 4px; background: #409eff; color: #fff; cursor: pointer; } #pb-err { color: #f56c6c; margin-top: 8px; display: none; }`;
-    passwordDiv = `<div class="pb-lock" id="pb-lock"><div class="pb-lock-box"><h2>请输入访问密码</h2><p class="tip">此原型已加密分享</p><input id="pb-pwd" type="password" placeholder="访问密码"><button onclick="pbUnlock()">查看原型</button><p id="pb-err">密码错误</p></div></div>`;
+    passwordDiv = `<div class="pb-lock" id="pb-lock"><div class="pb-lock-box"><h2>${t(
+      "item.lockTitle"
+    )}</h2><p class="tip">${t("item.lockTip")}</p><input id="pb-pwd" type="password" placeholder="${t(
+      "item.lockPlaceholder"
+    )}"><button onclick="pbUnlock()">${t("item.lockButton")}</button><p id="pb-err">${t(
+      "item.lockError"
+    )}</p></div></div>`;
     passwordScript = `<script>
       function pbHash(s){var h=5381;for(var i=0;i<s.length;i++){h=((h<<5)+h+s.charCodeAt(i))>>>0;}return h.toString(36);}
       function pbUnlock(){var v=document.getElementById('pb-pwd').value;if(pbHash(v)==='${pwdHash}'){document.getElementById('pb-lock').style.display='none';}else{document.getElementById('pb-err').style.display='block';}}
@@ -612,7 +619,7 @@ export function generateHTML(
 <html>
 <head>
   <meta charset="UTF-8">
-  <title>原型预览</title>
+  <title>${t("item.previewTitle")}</title>
   <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
   <script src="https://unpkg.com/@element-plus/icons-vue/dist/index.iife.js"></script>
   <style>
@@ -707,7 +714,7 @@ ${bodyContent}
       // 图标替换
       function renderIcons() {
         if (!window.ElementPlusIconsVue || !window.Vue) {
-          console.warn('图标库或 Vue 未加载');
+          console.warn('Icon library or Vue not loaded');
           return;
         }
         document.querySelectorAll('.icon-placeholder').forEach(function(el) {
@@ -731,7 +738,7 @@ ${bodyContent}
               }
             }).mount(container);
           } else {
-            console.warn('图标不存在:', iconName);
+            console.warn('Icon not found:', iconName);
           }
         });
       }

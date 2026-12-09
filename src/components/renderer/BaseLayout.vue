@@ -12,19 +12,19 @@
         :style="{ width: props.props.sidebarWidth || '200px' }"
       >
         <slot name="sidebar">
-          <div class="sidebar-item">菜单项 1</div>
-          <div class="sidebar-item">菜单项 2</div>
+          <div class="sidebar-item">{{ t("item.menuItem", { n: 1 }) }}</div>
+          <div class="sidebar-item">{{ t("item.menuItem", { n: 2 }) }}</div>
         </slot>
       </div>
       <div class="layout-content">
         <slot name="content">
-          <span>内容区域</span>
+          <span>{{ t("item.content") }}</span>
         </slot>
       </div>
     </div>
     <div class="layout-footer">
       <slot name="footer">
-        <span>底部区域</span>
+        <span>{{ t("item.footer") }}</span>
       </slot>
     </div>
   </div>
@@ -32,6 +32,7 @@
 
 <script setup lang="ts">
 import { computed } from "vue";
+import { t } from "../../i18n";
 
 const props = defineProps<{ props: Record<string, any> }>();
 

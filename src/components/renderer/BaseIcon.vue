@@ -2,7 +2,7 @@
     <div class="base-icon" :style="iconStyle">
       <el-icon :size="size" :color="color">
         <component :is="iconComponent" v-if="iconComponent" />
-        <span v-else>图标不存在</span>
+        <span v-else>{{ t("item.iconNotFound") }}</span>
       </el-icon>
     </div>
   </template>
@@ -10,6 +10,7 @@
   <script setup lang="ts">
   import { computed } from 'vue';
   import * as Icons from '@element-plus/icons-vue';
+  import { t } from '../../i18n';
   
   const props = defineProps<{ props: Record<string, any> }>();
   

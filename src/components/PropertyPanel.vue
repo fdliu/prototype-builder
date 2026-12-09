@@ -1,19 +1,19 @@
 <template>
   <div class="property-panel">
-    <h3>属性配置</h3>
-    <div v-if="!selectedComponent" class="no-selection">请先选择一个组件</div>
+    <h3>{{ t("property.title") }}</h3>
+    <div v-if="!selectedComponent" class="no-selection">{{ t("property.noSelection") }}</div>
     <el-tabs v-else>
       <!-- 属性 Tab -->
-      <el-tab-pane label="属性">
+      <el-tab-pane :label="t('property.tabProps')">
         <!-- 通用属性（form 组件除外） -->
         <el-form v-if="!isForm" label-width="100px">
-          <el-form-item label="组件类型">
+          <el-form-item :label="t('property.componentType')">
             <el-input :model-value="selectedComponent.type" disabled />
           </el-form-item>
           <el-form-item
             v-for="field in currentPropsConfig"
             :key="field.key"
-            :label="field.label"
+            :label="t('props.' + field.key)"
           >
             <div
               v-if="
@@ -26,10 +26,10 @@
                 :model-value="selectedComponent.props[field.key]"
                 @update:model-value="updateProp(field.key, $event)"
                 style="flex: 1"
-                placeholder="图标名，如 User"
+                :placeholder="t('property.iconPlaceholder')"
               />
               <el-button size="small" @click="openIconPickerFor(field.key)"
-                >选择</el-button
+                >{{ t("property.choose") }}</el-button
               >
             </div>
             <div v-else-if="field.type === 'input'">
@@ -41,7 +41,7 @@
                 v-if="field.key === 'iconName'"
                 size="small"
                 @click="openIconPicker"
-                >选择图标</el-button
+                >{{ t("property.chooseIcon") }}</el-button
               >
             </div>
             <el-input
@@ -58,7 +58,7 @@
               <el-option
                 v-for="opt in field.options"
                 :key="opt"
-                :label="opt"
+                :label="optionLabel(field.key, opt)"
                 :value="opt"
               />
             </el-select>
@@ -75,16 +75,16 @@
         <!-- Form 组件高级字段配置 -->
         <div v-else class="form-fields-editor">
           <div class="label-position-row">
-            <span>标签位置：</span>
+            <span>{{ t("property.formLabelPosition") }}：</span>
             <el-radio-group v-model="labelPosition" @change="syncLabelPosition">
-              <el-radio label="left">左边</el-radio>
-              <el-radio label="top">上边</el-radio>
+              <el-radio label="left">{{ t("options.labelPosition.left") }}</el-radio>
+              <el-radio label="top">{{ t("options.labelPosition.top") }}</el-radio>
             </el-radio-group>
           </div>
           <div class="fields-header">
-            <span>字段配置</span>
+            <span>{{ t("property.fieldConfig") }}</span>
             <el-button size="small" type="primary" @click="addField"
-              >+ 添加字段</el-button
+              >{{ t("property.addField") }}</el-button
             >
           </div>
           <div
@@ -94,7 +94,7 @@
           >
             <el-input
               v-model="field.label"
-              placeholder="字段名称"
+              :placeholder="t('property.fieldName')"
               class="field-label-input"
               @change="syncFormFields"
             />
@@ -103,37 +103,37 @@
               class="field-type-select"
               @change="syncFormFields"
             >
-              <el-option label="输入框" value="input" />
-              <el-option label="选择框" value="select" />
-              <el-option label="多选框" value="checkbox" />
+              <el-option :label="t('property.fieldType.input')" value="input" />
+              <el-option :label="t('property.fieldType.select')" value="select" />
+              <el-option :label="t('property.fieldType.checkbox')" value="checkbox" />
             </el-select>
             <el-input
               v-if="field.type === 'select' || field.type === 'checkbox'"
               v-model="field.optionsText"
-              placeholder="选项，逗号分隔"
+              :placeholder="t('property.optionsComma')"
               class="field-options-input"
               @change="syncFormFields"
             />
             <el-button size="small" type="danger" @click="removeField(index)">
-              删除
+              {{ t("property.delete") }}
             </el-button>
           </div>
         </div>
       </el-tab-pane>
 
       <!-- 样式 Tab -->
-      <el-tab-pane label="样式">
+      <el-tab-pane :label="t('property.tabStyle')">
         <el-form label-width="90px">
           <el-form-item
             v-for="field in currentStyleConfig"
             :key="field.key"
-            :label="field.label"
+            :label="t('props.' + field.key)"
           >
             <el-input
               v-if="field.type === 'input'"
               :model-value="getStyleValue(field.key)"
               @update:model-value="updateStyle(field.key, $event)"
-              placeholder="如: 100px 或 50%"
+              :placeholder="t('property.stylePlaceholder')"
             />
             <el-input-number
               v-else-if="field.type === 'number'"
@@ -153,11 +153,37 @@
 import { ref, computed, watch } from "vue";
 import { useEditorStore } from "../stores/editor";
 import { componentList } from "../config/componentConfig";
+import { t } from "../i18n";
 
 const store = useEditorStore();
 const pendingIconField = ref("");
 
 const selectedComponent = computed(() => store.selectedComponent);
+
+// select 选项的显示文案翻译（value 保持原值不变）
+function optionLabel(fieldKey: string, opt: string): string {
+  const map: Record<string, string> = {
+    layoutDir: "options.layoutDir",
+    colAlign: "options.align",
+    colJustify: "options.align",
+    textAlign: "options.align",
+    headerTextAlign: "options.align",
+    color: "options.linkColor",
+    type: "options.buttonType",
+    target: "options.target",
+    fontWeight: "options.fontWeight",
+    linkFontWeight: "options.fontWeight",
+    headerFontWeight: "options.fontWeight",
+    linkTextDecoration: "options.textDecoration",
+    labelPosition: "options.labelPosition",
+    direction: "options.direction",
+    showSidebar: "options.showSidebar",
+  };
+  const prefix = map[fieldKey];
+  if (!prefix) return opt;
+  const translated = t(`${prefix}.${opt}`);
+  return typeof translated === "string" ? translated : opt;
+}
 
 function openIconPickerFor(key: string) {
   if (selectedComponent.value) {
@@ -237,7 +263,7 @@ function parseFormFields(props: Record<string, any>): FormFieldItem[] {
       const parsed = JSON.parse(config);
       if (Array.isArray(parsed)) {
         return parsed.map((item: any) => ({
-          label: item.label || "字段",
+          label: item.label || t("item.field"),
           type: item.type || "input",
           optionsText: Array.isArray(item.options)
             ? item.options.join(",")
@@ -266,7 +292,7 @@ function parseFormFields(props: Record<string, any>): FormFieldItem[] {
 
 function addField() {
   formFields.value.push({
-    label: `字段${formFields.value.length + 1}`,
+    label: t("item.fieldN", { n: formFields.value.length + 1 }),
     type: "input",
     optionsText: "",
   });

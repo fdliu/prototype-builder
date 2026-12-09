@@ -1,20 +1,29 @@
 <template>
   <div class="app-container">
     <header class="header">
-      <h1>原型工场</h1>
+      <h1>{{ t("app.title") }}</h1>
       <div class="header-actions">
-        <button class="intro-btn" @click="introVisible = true">✨ 产品介绍</button>
-        <button class="member-btn" @click="memberDialogVisible = true">👑 付费会员</button>
-        <button class="snapshot-btn" @click="openSnapshot">📸 快照</button>
-        <el-button type="danger" @click="clearCanvas">清空内容区</el-button>
+        <el-select
+          v-model="locale"
+          class="lang-select"
+          :aria-label="t('app.language')"
+          @change="onLocaleChange"
+        >
+          <el-option label="English" value="en" />
+          <el-option label="中文" value="zh" />
+        </el-select>
+        <button class="intro-btn" @click="introVisible = true">{{ t("app.intro") }}</button>
+        <button class="member-btn" @click="memberDialogVisible = true">{{ t("app.member") }}</button>
+        <button class="snapshot-btn" @click="openSnapshot">{{ t("app.snapshot") }}</button>
+        <el-button type="danger" @click="clearCanvas">{{ t("app.clear") }}</el-button>
         <template v-if="store.multiSelectedIds.length > 1">
-          <el-button type="warning" @click="batchCopy">批量复制</el-button>
-          <el-button type="danger" @click="batchDelete">批量删除</el-button>
+          <el-button type="warning" @click="batchCopy">{{ t("app.batchCopy") }}</el-button>
+          <el-button type="danger" @click="batchDelete">{{ t("app.batchDelete") }}</el-button>
         </template>
-        <el-button @click="undo" :disabled="!canUndo">撤销</el-button>
-        <el-button @click="redo" :disabled="!canRedo">重做</el-button>
-        <el-button @click="openPreview">预览</el-button>
-        <el-button type="primary" @click="exportDialogVisible = true">导出</el-button>
+        <el-button @click="undo" :disabled="!canUndo">{{ t("app.undo") }}</el-button>
+        <el-button @click="redo" :disabled="!canRedo">{{ t("app.redo") }}</el-button>
+        <el-button @click="openPreview">{{ t("app.preview") }}</el-button>
+        <el-button type="primary" @click="exportDialogVisible = true">{{ t("app.export") }}</el-button>
       </div>
     </header>
 
@@ -86,6 +95,7 @@ import MemberDialog from './components/MemberDialog.vue';
 import SnapshotDialog from './components/SnapshotDialog.vue';
 import { useMemberStore } from './stores/member';
 import { generateHTML } from './utils/export';
+import { t, locale, setLocale, type Locale } from './i18n';
 
 const store = useEditorStore();
 const memberStore = useMemberStore();
@@ -98,6 +108,10 @@ const showLeftPanel = ref(true);
 const showRightPanel = ref(true);
 const previewVisible = ref(false);
 const previewHTML = ref('');
+
+function onLocaleChange(l: Locale) {
+  setLocale(l);
+}
 
 function toggleLeftPanel() {
   showLeftPanel.value = !showLeftPanel.value;
@@ -160,6 +174,11 @@ onMounted(() => {
   padding: 10px 20px;
   background: #fff;
   border-bottom: 1px solid #e0e0e0;
+}
+
+.lang-select {
+  width: 110px;
+  margin-right: 12px;
 }
 
 .intro-btn {
