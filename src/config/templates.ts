@@ -88,6 +88,43 @@ function button(
   });
 }
 
+function link(
+  content: string,
+  extra: Record<string, any> = {}
+): ComponentInstance {
+  return node("link", {
+    content,
+    href: "https://",
+    color: "主要",
+    fontSize: 14,
+    textAlign: "left",
+    fontWeight: "normal",
+    ...extra,
+  });
+}
+
+// 认证表单字段：仅占位符（无标签），更像真实登录 / 注册页
+function authField(placeholder: string): ComponentInstance {
+  return node("input", {
+    label: "",
+    placeholder,
+    labelPosition: "left",
+    labelWidth: "",
+    labelPrefixIcon: "",
+    labelSuffixIcon: "",
+  });
+}
+
+// 单个勾选项（如「记住我」「同意条款」）
+function checkboxSingle(option: string): ComponentInstance {
+  return node("checkbox", {
+    label: "",
+    options: option,
+    value: "",
+    direction: "horizontal",
+  });
+}
+
 function table(
   columns: string[],
   data: any[][],
@@ -179,6 +216,34 @@ function dialog(
     style: { ...baseStyle },
     slots: { content },
   };
+}
+
+// 认证卡片：用 layout 作为卡片容器（标题栏 + 表单内容 + 底部）
+function authCard(
+  title: string,
+  headerBg: string,
+  content: ComponentInstance[],
+  footerText: string
+): ComponentInstance {
+  return layout(
+    {
+      header: title,
+      showSidebar: "false",
+      headerHeight: "44px",
+      headerFontSize: 16,
+      headerColor: "#ffffff",
+      headerBgColor: headerBg,
+      headerPadding: "0 16px",
+      headerFontWeight: "bold",
+      headerTextAlign: "center",
+    },
+    {
+      content,
+      footer: [
+        text(footerText, { fontSize: 12, color: "#909399", textAlign: "center" }),
+      ],
+    }
+  );
 }
 
 // ========== 模板文案（中英双语） ==========
@@ -378,6 +443,89 @@ const adminDashboard = {
   },
 };
 
+const saasAuth = {
+  zh: {
+    title: "SaaS Auth 认证模板",
+    subtitle: "登录 / 注册 / 找回密码 / 邮箱验证",
+    login: {
+      title: "登录",
+      sub: "欢迎回来，请登录您的账号",
+      emailPh: "请输入邮箱",
+      passwordPh: "请输入密码",
+      remember: "记住我",
+      forgot: "忘记密码？",
+      submit: "登录",
+      foot: "没有账号？注册",
+    },
+    register: {
+      title: "注册",
+      sub: "创建一个新账号",
+      namePh: "请输入姓名",
+      emailPh: "请输入邮箱",
+      passwordPh: "请设置密码",
+      agree: "我已阅读并同意服务条款",
+      submit: "创建账号",
+      foot: "已有账号？登录",
+    },
+    forgot: {
+      title: "找回密码",
+      sub: "输入邮箱，我们将发送重置链接",
+      emailPh: "请输入注册邮箱",
+      submit: "发送重置链接",
+      foot: "返回登录",
+    },
+    verify: {
+      title: "邮箱验证",
+      sub: "验证码已发送至您的邮箱",
+      codePh: "请输入6位验证码",
+      submit: "验证",
+      resend: "重新发送验证码",
+      foot: "返回登录",
+    },
+    footer: "© 2026 Assetrackly",
+  },
+  en: {
+    title: "SaaS Auth Templates",
+    subtitle: "Sign In / Sign Up / Forgot Password / Email Verification",
+    login: {
+      title: "Sign In",
+      sub: "Welcome back, sign in to your account",
+      emailPh: "Enter email",
+      passwordPh: "Enter password",
+      remember: "Remember me",
+      forgot: "Forgot password?",
+      submit: "Sign In",
+      foot: "No account? Sign up",
+    },
+    register: {
+      title: "Sign Up",
+      sub: "Create a new account",
+      namePh: "Enter name",
+      emailPh: "Enter email",
+      passwordPh: "Set a password",
+      agree: "I agree to the Terms of Service",
+      submit: "Create Account",
+      foot: "Already have an account? Sign in",
+    },
+    forgot: {
+      title: "Forgot Password",
+      sub: "Enter your email and we'll send a reset link",
+      emailPh: "Enter registered email",
+      submit: "Send Reset Link",
+      foot: "Back to Sign In",
+    },
+    verify: {
+      title: "Email Verification",
+      sub: "A verification code has been sent to your email",
+      codePh: "Enter 6-digit code",
+      submit: "Verify",
+      resend: "Resend code",
+      foot: "Back to Sign In",
+    },
+    footer: "© 2026 Assetrackly",
+  },
+};
+
 // ========== 模板 1：政务审批表单 ==========
 export function buildGovApproval(): ComponentInstance[] {
   const s = govApproval[lang()];
@@ -539,6 +687,70 @@ export function buildAdminDashboard(): ComponentInstance[] {
   ];
 }
 
+// ========== 模板 5：SaaS 认证（登录/注册/找回密码/邮箱验证） ==========
+export function buildSaaSAuth(): ComponentInstance[] {
+  const s = saasAuth[lang()];
+  const loginCard = authCard(
+    s.login.title,
+    "#409eff",
+    [
+      text(s.login.sub, { fontSize: 13, color: "#909399", textAlign: "center" }),
+      authField(s.login.emailPh),
+      authField(s.login.passwordPh),
+      grid(2, [
+        [checkboxSingle(s.login.remember)],
+        [link(s.login.forgot, { fontSize: 13 })],
+      ]),
+      button(s.login.submit, "primary"),
+      link(s.login.foot, { fontSize: 13 }),
+    ],
+    s.footer
+  );
+  const registerCard = authCard(
+    s.register.title,
+    "#67c23a",
+    [
+      text(s.register.sub, { fontSize: 13, color: "#909399", textAlign: "center" }),
+      authField(s.register.namePh),
+      authField(s.register.emailPh),
+      authField(s.register.passwordPh),
+      checkboxSingle(s.register.agree),
+      button(s.register.submit, "success"),
+      link(s.register.foot, { fontSize: 13 }),
+    ],
+    s.footer
+  );
+  const forgotCard = authCard(
+    s.forgot.title,
+    "#e6a23c",
+    [
+      text(s.forgot.sub, { fontSize: 13, color: "#909399", textAlign: "center" }),
+      authField(s.forgot.emailPh),
+      button(s.forgot.submit, "warning"),
+      link(s.forgot.foot, { fontSize: 13 }),
+    ],
+    s.footer
+  );
+  const verifyCard = authCard(
+    s.verify.title,
+    "#7c4dff",
+    [
+      text(s.verify.sub, { fontSize: 13, color: "#909399", textAlign: "center" }),
+      authField(s.verify.codePh),
+      button(s.verify.submit, "primary"),
+      link(s.verify.resend, { fontSize: 13 }),
+      link(s.verify.foot, { fontSize: 13 }),
+    ],
+    s.footer
+  );
+  return [
+    text(s.title, { fontSize: 22, fontWeight: "bold", color: "#303133", textAlign: "center" }),
+    text(s.subtitle, { fontSize: 14, color: "#909399", textAlign: "center" }),
+    grid(2, [[loginCard], [registerCard]]),
+    grid(2, [[forgotCard], [verifyCard]]),
+  ];
+}
+
 export interface TemplateDef {
   key: string;
   name: string;
@@ -547,6 +759,7 @@ export interface TemplateDef {
 
 export const industryTemplates: TemplateDef[] = [
   { key: "admin-dashboard", name: "通用后台框架页", build: buildAdminDashboard },
+  { key: "saas-auth", name: "认证模板", build: buildSaaSAuth },
   { key: "gov-approval", name: "政务审批表单", build: buildGovApproval },
   { key: "retail-inventory", name: "门店进销存", build: buildRetailInventory },
   { key: "device-ledger", name: "设备台账", build: buildDeviceLedger },

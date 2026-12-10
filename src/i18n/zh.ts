@@ -287,6 +287,7 @@ export const zh = {
 
   templates: {
     "admin-dashboard": "通用后台框架页",
+    "saas-auth": "SaaS 认证",
     "gov-approval": "政务审批表单",
     "retail-inventory": "门店进销存",
     "device-ledger": "设备台账",
