@@ -286,6 +286,7 @@ export const en = {
   },
 
   templates: {
+    "admin-dashboard": "Admin Dashboard",
     "gov-approval": "Gov Approval Form",
     "retail-inventory": "Store Inventory",
     "device-ledger": "Device Ledger",

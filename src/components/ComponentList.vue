@@ -83,6 +83,7 @@ const componentIcons: Record<string, string> = {
 };
 
 const templateIcons: Record<string, string> = {
+  'admin-dashboard': '📊',
   'gov-approval': '🏛️',
   'retail-inventory': '🏪',
   'device-ledger': '⚙️',

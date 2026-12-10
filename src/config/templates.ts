@@ -325,6 +325,59 @@ const deviceLedger = {
   },
 };
 
+const adminDashboard = {
+  zh: {
+    header: "Assetrackly 管理后台",
+    nav: ["仪表盘", "数据分析", "客户管理", "订单管理", "商品管理", "报表", "设置"],
+    pageTitle: "仪表盘",
+    kpi: [
+      { label: "总收入", value: "¥245,600", delta: "+12.5%", up: true },
+      { label: "活跃用户", value: "1,248", delta: "+8.2%", up: true },
+      { label: "新增订单", value: "356", delta: "+23.1%", up: true },
+      { label: "转化率", value: "3.42%", delta: "-1.8%", up: false },
+    ],
+    chart1: "收入趋势",
+    chart1Hint: "（可替换为图表组件）",
+    chart2: "流量来源",
+    chart2Hint: "（可替换为图表组件）",
+    ordersTitle: "最近订单",
+    orderColumns: ["订单号", "客户", "日期", "状态", "金额"],
+    orderRows: [
+      ["#10421", "Acme 公司", "2026-12-09", "已支付", "¥12,400"],
+      ["#10420", "Globex", "2026-12-09", "待处理", "¥8,600"],
+      ["#10419", "Initech", "2026-12-08", "已支付", "¥21,500"],
+      ["#10418", "Umbrella", "2026-12-08", "已退款", "¥3,200"],
+      ["#10417", "Stark 科技", "2026-12-07", "已支付", "¥9,400"],
+    ],
+    footer: "© 2026 Assetrackly · 通用后台框架模板",
+  },
+  en: {
+    header: "Assetrackly Admin",
+    nav: ["Dashboard", "Analytics", "Customers", "Orders", "Products", "Reports", "Settings"],
+    pageTitle: "Dashboard",
+    kpi: [
+      { label: "Total Revenue", value: "$245,600", delta: "+12.5%", up: true },
+      { label: "Active Users", value: "1,248", delta: "+8.2%", up: true },
+      { label: "New Orders", value: "356", delta: "+23.1%", up: true },
+      { label: "Conversion Rate", value: "3.42%", delta: "-1.8%", up: false },
+    ],
+    chart1: "Revenue Overview",
+    chart1Hint: "(replace with a chart component)",
+    chart2: "Traffic Sources",
+    chart2Hint: "(replace with a chart component)",
+    ordersTitle: "Recent Orders",
+    orderColumns: ["Order ID", "Customer", "Date", "Status", "Amount"],
+    orderRows: [
+      ["#10421", "Acme Inc.", "Dec 09, 2026", "Paid", "$12,400"],
+      ["#10420", "Globex", "Dec 09, 2026", "Pending", "$8,600"],
+      ["#10419", "Initech", "Dec 08, 2026", "Paid", "$21,500"],
+      ["#10418", "Umbrella", "Dec 08, 2026", "Refunded", "$3,200"],
+      ["#10417", "Stark Ltd.", "Dec 07, 2026", "Paid", "$9,400"],
+    ],
+    footer: "© 2026 Assetrackly · Admin Dashboard Template",
+  },
+};
+
 // ========== 模板 1：政务审批表单 ==========
 export function buildGovApproval(): ComponentInstance[] {
   const s = govApproval[lang()];
@@ -445,6 +498,47 @@ export function buildDeviceLedger(): ComponentInstance[] {
   ];
 }
 
+// ========== 模板 4：通用后台框架页 ==========
+export function buildAdminDashboard(): ComponentInstance[] {
+  const s = adminDashboard[lang()];
+  return [
+    layout(
+      { header: s.header },
+      {
+        sidebar: s.nav.map((n) => text(n, { fontSize: 14, color: "#333333" })),
+        content: [
+          text(s.pageTitle, { fontSize: 20, fontWeight: "bold", color: "#303133" }),
+          grid(
+            4,
+            s.kpi.map((k) => [
+              text(k.label, { fontSize: 12, color: "#909399" }),
+              text(k.value, { fontSize: 22, fontWeight: "bold", color: "#303133" }),
+              text(k.delta, {
+                fontSize: 12,
+                fontWeight: "bold",
+                color: k.up ? "#67c23a" : "#f56c6c",
+              }),
+            ])
+          ),
+          grid(2, [
+            [
+              text(s.chart1, { fontSize: 14, fontWeight: "bold", color: "#303133" }),
+              text(s.chart1Hint, { fontSize: 12, color: "#909399" }),
+            ],
+            [
+              text(s.chart2, { fontSize: 14, fontWeight: "bold", color: "#303133" }),
+              text(s.chart2Hint, { fontSize: 12, color: "#909399" }),
+            ],
+          ]),
+          text(s.ordersTitle, { fontSize: 16, fontWeight: "bold", color: "#303133" }),
+          table(s.orderColumns, s.orderRows),
+        ],
+        footer: [text(s.footer, { fontSize: 12, color: "#666666" })],
+      }
+    ),
+  ];
+}
+
 export interface TemplateDef {
   key: string;
   name: string;
@@ -452,6 +546,7 @@ export interface TemplateDef {
 }
 
 export const industryTemplates: TemplateDef[] = [
+  { key: "admin-dashboard", name: "通用后台框架页", build: buildAdminDashboard },
   { key: "gov-approval", name: "政务审批表单", build: buildGovApproval },
   { key: "retail-inventory", name: "门店进销存", build: buildRetailInventory },
   { key: "device-ledger", name: "设备台账", build: buildDeviceLedger },
