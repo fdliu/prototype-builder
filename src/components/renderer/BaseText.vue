@@ -26,5 +26,9 @@
   .base-text {
     word-break: break-word;
     line-height: 1.5;
+    transition: color 0.18s ease, background-color 0.18s ease;
+  }
+  .base-text:hover {
+    color: #409eff !important;
   }
   </style>

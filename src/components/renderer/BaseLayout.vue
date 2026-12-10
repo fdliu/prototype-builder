@@ -93,6 +93,18 @@ const headerStyle = computed(() => {
 .sidebar-item:hover {
   background: #e0e0e0;
 }
+/* 模板侧边栏菜单项（text 组件渲染）hover 高亮 */
+.layout-sidebar :deep(.base-text) {
+  padding: 8px 16px;
+  margin: 2px 8px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: color 0.18s ease, background-color 0.18s ease;
+}
+.layout-sidebar :deep(.base-text:hover) {
+  background-color: #e3edfc;
+  color: #2563eb !important;
+}
 .layout-content {
   flex: 1;
   padding: 16px;

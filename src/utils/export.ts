@@ -549,7 +549,7 @@ function componentToHTML(comp: ComponentInstance): string {
       const color = p.color || "#333333";
       const textAlign = p.textAlign || "left";
       const fontWeight = p.fontWeight || "normal";
-      return `<div style="${styleStr} font-size:${fontSize}px; color:${color}; text-align:${textAlign}; font-weight:${fontWeight}; word-break:break-word; line-height:1.5;">${p.content}</div>`;
+      return `<div class="pb-text" style="${styleStr} font-size:${fontSize}px; color:${color}; text-align:${textAlign}; font-weight:${fontWeight}; word-break:break-word; line-height:1.5;">${p.content}</div>`;
     }
 
     case "link": {
@@ -645,6 +645,14 @@ export function generateHTML(
     .sidebar-item { padding: 8px 16px; font-size: 14px; }
     .layout-content { flex: 1; padding: 16px; }
     .layout-footer { background: #f5f5f5; padding: 12px 16px; font-size: 13px; color: #666; }
+    .pb-text { transition: color .18s ease, background-color .18s ease; }
+    .layout-sidebar > .pb-text { padding: 8px 16px; margin: 2px 8px; border-radius: 4px; cursor: pointer; }
+    .layout-sidebar > .pb-text:hover { background-color: #e3edfc; color: #2563eb !important; }
+    .layout-content .pb-text:hover { color: #409eff !important; }
+    .table tbody tr { transition: background-color .18s ease; }
+    .table tbody tr:hover { background-color: #f0f7ff; }
+    .btn { transition: opacity .18s ease, transform .18s ease; }
+    .btn:hover { opacity: .88; }
     .dialog-mask {
       position: fixed;
       top: 0; left: 0; right: 0; bottom: 0;
