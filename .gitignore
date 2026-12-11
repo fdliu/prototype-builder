@@ -1,3 +1,10 @@
 node_modules
 .vercel
 dist
+
+# 个人文件（浏览器书签、本地导出等，勿提交）
+bookmarks_*.html
+licenses*.txt
+*.local
+.env
+.env.*
