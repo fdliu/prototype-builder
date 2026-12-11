@@ -30,3 +30,6 @@ cloudbase env list
 
 ## 构建部署
 npm run build && cloudbase hosting deploy dist -e 环境ID
+
+## Support
+Support / 购买 Pro 版：https://afdian.com/a/fdliu
