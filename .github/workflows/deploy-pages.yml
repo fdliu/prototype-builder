@@ -3,7 +3,7 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches:
-      - feature/0817
+      - assetrackly-prd
   workflow_dispatch:
 
 permissions:
